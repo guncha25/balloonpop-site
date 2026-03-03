@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balloon Pop – Official Site</title>
+  <meta name="description" content="Balloon Pop – A fun, fast-paced arcade balloon popping game. Available on Google Play." />
+  <link rel="icon" type="image/png" href="icon-cloud.png" />
+
+  <style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #4f9cff 0%, #7b6cff 100%);
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.25);
+    --text-main: #ffffff;
+    --text-secondary: #e6e9ff;
+    --accent: #ffd166;
+    --accent-hover: #ffbf3c;
+    --radius: 20px;
+    --max-width: 1100px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+  }
+
+  header {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 20px;
+    text-decoration: none;
+    color: var(--text-main);
+  }
+
+  .logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .hero {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 100px;
+  }
+
+  .hero-content {
+    max-width: 720px;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+  }
+
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .cta:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  section {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 48px;
+    border-radius: var(--radius);
+  }
+
+  h2 {
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 20px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  p, li {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+
+  ul {
+    padding-left: 24px;
+    margin-bottom: 18px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .effective-date {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 24px;
+  }
+
+  a.inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  a.inline-link:hover {
+    color: var(--accent-hover);
+  }
+
+  footer {
+    margin-top: 80px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  footer a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 40px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    .card {
+      padding: 32px 20px;
+    }
+
+    nav a {
+      margin-left: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">
+      <img src="icon-cloud.png" alt="Balloon Pop Icon">
+      Balloon Pop
+    </a>
+    <nav>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#deletion">Data Deletion</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Pop. Score. Repeat.</h1>
+      <p>
+        Balloon Pop is a fast-paced puzzle game where strategy matters.
+        Compete for high scores, unlock modes, and enjoy endless popping fun.
+      </p>
+      <a href="https://play.google.com/store/apps/details?id=dev.guncha.balloonpop" class="cta" target="_blank" rel="noopener">
+        Get it on Google Play
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== PRIVACY POLICY ===== -->
+  <section id="privacy">
+    <div class="card">
+      <h2>Privacy Policy</h2>
+      <p class="effective-date">Effective Date: March 3, 2026</p>
+
+      <p>
+        Guncha Dev ("we", "us", "our") operates the Balloon Pop mobile application (the "App").
+        This Privacy Policy explains what information the App collects, how it is used, and your choices.
+      </p>
+
+      <h3>1. Information We Collect</h3>
+      <p>Balloon Pop does not require account creation. We collect the following categories of data:</p>
+      <ul>
+        <li><strong>Leaderboard data</strong> — If you submit a score to the online leaderboard, we store a locally-generated player ID, your chosen display name, score, waves cleared, game duration, and the submission timestamp. This data is stored on Supabase (cloud database).</li>
+        <li><strong>Purchase records</strong> — In-app purchase transaction IDs are stored locally on your device to prevent duplicate delivery. Purchases are processed by Google Play; we do not receive or store payment details.</li>
+        <li><strong>Game preferences</strong> — Settings such as sound, haptics, and color-blind mode are stored locally on your device using SharedPreferences.</li>
+        <li><strong>Advertising data</strong> — The Google Mobile Ads SDK (AdMob) may collect device identifiers, advertising identifiers (AAID/IDFA), and contextual data. See "Advertising" below for details.</li>
+      </ul>
+
+      <h3>2. Advertising</h3>
+      <p>
+        The App uses Google AdMob to display banner and rewarded advertisements. Before personalized ads are shown,
+        users in applicable regions (e.g., EU under GDPR) are presented with a consent choice via the
+        Google User Messaging Platform (UMP) SDK. On iOS, App Tracking Transparency (ATT) permission is also requested.
+      </p>
+      <p>
+        If you decline personalized advertising, only non-personalized (contextual) ads are shown.
+        You can change your ad preferences at any time from the Info screen within the App.
+      </p>
+      <p>
+        AdMob's data practices are governed by
+        <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+      </p>
+
+      <h3>3. Third-Party Services</h3>
+      <p>The App integrates the following third-party services:</p>
+      <ul>
+        <li><strong>Google AdMob</strong> — Advertising. <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+        <li><strong>Google Play Billing</strong> — In-app purchases. <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+        <li><strong>Supabase</strong> — Online leaderboard storage. <a class="inline-link" href="https://supabase.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+      </ul>
+
+      <h3>4. Data Retention</h3>
+      <p>
+        Local game data (preferences, progress, purchase records) is stored on your device indefinitely and can be
+        cleared by uninstalling the App or clearing app data in your device settings.
+      </p>
+      <p>
+        Leaderboard data stored on our cloud database is retained until you request deletion (see
+        <a class="inline-link" href="#deletion">Data Deletion</a>).
+      </p>
+
+      <h3>5. Children's Privacy</h3>
+      <p>
+        Balloon Pop is not directed at children under 13. We do not knowingly collect personal information from
+        children under 13. If we become aware that we have collected personal data from a child under 13,
+        we will take steps to delete that information promptly. If you believe a child has provided us with
+        personal data, please contact us at
+        <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>.
+      </p>
+
+      <h3>6. Your Rights</h3>
+      <p>Depending on your jurisdiction, you may have the right to:</p>
+      <ul>
+        <li>Access the personal data we hold about you</li>
+        <li>Request correction or deletion of your data</li>
+        <li>Object to or restrict processing of your data</li>
+        <li>Withdraw consent for personalized advertising at any time (via the in-app Ad Preferences option)</li>
+      </ul>
+      <p>
+        To exercise any of these rights, contact us at
+        <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>.
+      </p>
+
+      <h3>7. Security</h3>
+      <p>
+        We use commercially reasonable measures to protect your data, including encrypted connections (HTTPS)
+        for all network communication and row-level security on our cloud database.
+        No method of electronic storage is 100% secure, and we cannot guarantee absolute security.
+      </p>
+
+      <h3>8. Changes to This Policy</h3>
+      <p>
+        We may update this Privacy Policy from time to time. Changes will be posted on this page with an
+        updated effective date. Continued use of the App after changes constitutes acceptance of the revised policy.
+      </p>
+
+      <h3>9. Contact</h3>
+      <p>
+        For privacy inquiries or data-related requests, contact us at:
+        <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== TERMS OF SERVICE ===== -->
+  <section id="terms">
+    <div class="card">
+      <h2>Terms of Service</h2>
+      <p class="effective-date">Effective Date: March 3, 2026</p>
+
+      <p>
+        By downloading, installing, or using Balloon Pop (the "App"), you agree to these Terms of Service ("Terms").
+        If you do not agree, do not use the App.
+      </p>
+
+      <h3>1. License</h3>
+      <p>
+        We grant you a limited, non-exclusive, non-transferable, revocable license to use the App for personal,
+        non-commercial purposes on devices you own or control, subject to these Terms.
+      </p>
+
+      <h3>2. In-App Purchases</h3>
+      <p>
+        The App offers optional in-app purchases including virtual currency (diamonds) and ad removal.
+        All in-game items are digital goods with no real-world monetary value and cannot be transferred,
+        traded, or exchanged outside the App.
+      </p>
+      <p>
+        Purchases are processed by Google Play and are subject to
+        <a class="inline-link" href="https://play.google.com/intl/en_us/about/play-terms/" target="_blank" rel="noopener">Google Play's Terms of Service</a>
+        and refund policies. You may restore previously purchased non-consumable items using the
+        "Restore Purchases" feature in the App's Info screen.
+      </p>
+
+      <h3>3. Virtual Currency & Items</h3>
+      <p>
+        Diamonds, power-ups, and other virtual items have no cash value. We reserve the right to manage, regulate,
+        modify, or remove virtual items at our sole discretion. We are not liable for any loss of virtual items.
+      </p>
+
+      <h3>4. Acceptable Use</h3>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Modify, reverse-engineer, or decompile the App</li>
+        <li>Use cheats, exploits, or automated tools to gain an unfair advantage</li>
+        <li>Circumvent security measures or manipulate purchase systems</li>
+        <li>Use the App for any unlawful purpose</li>
+      </ul>
+
+      <h3>5. Intellectual Property</h3>
+      <p>
+        All content in the App — including graphics, sounds, code, and game design — is owned by Guncha Dev
+        or its licensors and is protected by applicable intellectual property laws.
+        You may not reproduce, distribute, or create derivative works without written permission.
+      </p>
+
+      <h3>6. Leaderboard & Online Features</h3>
+      <p>
+        If you use online leaderboard features, you agree to use an appropriate display name.
+        We reserve the right to remove leaderboard entries or restrict access for abuse.
+      </p>
+
+      <h3>7. Disclaimer of Warranties</h3>
+      <p>
+        The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied,
+        including but not limited to merchantability, fitness for a particular purpose, or non-infringement.
+      </p>
+
+      <h3>8. Limitation of Liability</h3>
+      <p>
+        To the maximum extent permitted by law, Guncha Dev shall not be liable for any indirect, incidental,
+        special, consequential, or punitive damages arising from your use of the App, including loss of
+        virtual items, data, or game progress.
+      </p>
+
+      <h3>9. Modifications</h3>
+      <p>
+        We reserve the right to modify or discontinue the App or any features at any time, with or without notice.
+        We may update these Terms from time to time. Continued use after changes constitutes acceptance.
+      </p>
+
+      <h3>10. Termination</h3>
+      <p>
+        We may suspend or terminate your access to the App at any time for violation of these Terms.
+        Upon termination, your license to use the App is immediately revoked.
+      </p>
+
+      <h3>11. Governing Law</h3>
+      <p>
+        These Terms are governed by the laws of the jurisdiction in which Guncha Dev operates,
+        without regard to conflict of law provisions.
+      </p>
+
+      <h3>12. Contact</h3>
+      <p>
+        Questions about these Terms? Contact us at:
+        <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== DATA DELETION ===== -->
+  <section id="deletion">
+    <div class="card">
+      <h2>Data Deletion</h2>
+
+      <h3>How to Delete Your Data</h3>
+      <p>You can delete your data in the following ways:</p>
+
+      <ul>
+        <li>
+          <strong>Local data (game progress, preferences, purchase records):</strong>
+          Uninstall the App or go to your device Settings → Apps → Balloon Pop → Clear Data.
+        </li>
+        <li>
+          <strong>Leaderboard data (cloud-stored scores and display name):</strong>
+          Send an email to <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>
+          with the subject line "Data Deletion Request" and include your display name or player ID
+          (found in the App's leaderboard screen). We will process your request within 30 days.
+        </li>
+      </ul>
+
+      <h3>What Gets Deleted</h3>
+      <ul>
+        <li>Player ID and display name</li>
+        <li>All leaderboard scores and game statistics</li>
+        <li>Any associated metadata (timestamps, session data)</li>
+      </ul>
+
+      <h3>What We Cannot Delete</h3>
+      <ul>
+        <li>Google Play purchase records (managed by Google)</li>
+        <li>Data collected by Google AdMob (managed by Google — see <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>)</li>
+      </ul>
+
+      <p>
+        For any questions about data deletion, contact
+        <a class="inline-link" href="mailto:develop@guncha.dev">develop@guncha.dev</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="card">
+      <h2>Contact</h2>
+      <p>
+        For support, feedback, privacy inquiries, or data deletion requests:
+      </p>
+      <p>
+        Email: <a class="inline-link" href="mailto:develop@guncha.dev"><strong>develop@guncha.dev</strong></a>
+      </p>
+      <p>
+        Developer: Guncha Dev
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Balloon Pop. Developed by Guncha Dev.<br/>
+    <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="#deletion">Data Deletion</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
